@@ -1,20 +1,20 @@
-import React, { useContext } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Image,
-  Pressable,
-  Alert,
-  ScrollView,
-} from 'react-native';
+import { File, Paths } from 'expo-file-system';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
-import { File, Paths } from 'expo-file-system';
+import { useContext } from 'react';
+import {
+  Alert,
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
+import { serifFont } from '../../constants/theme';
 import { ClothesContext } from '../../context/ClothesContext';
 import { FavoritesContext } from '../../context/FavoritesContext';
-import { serifFont } from '../../constants/theme';
 
 const ClothingDetailScreen = () => {
   const { id } = useLocalSearchParams<{ id: string }>();

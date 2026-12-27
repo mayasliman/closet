@@ -1,24 +1,24 @@
-import React, { useContext, useState } from 'react';
+import { useContext, useState } from 'react';
 
 import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  Pressable,
-  Image,
-  Alert,
-  ScrollView,
   ActivityIndicator,
+  Alert,
+  Image,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 
-import { router } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
+import { router } from 'expo-router';
 
-import { ClothesContext } from '../context/ClothesContext';
 import { serifFont } from '../constants/theme';
+import { ClothesContext } from '../context/ClothesContext';
 
 const CATEGORIES = [
   'Tops',
