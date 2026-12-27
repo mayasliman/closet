@@ -1,60 +1,23 @@
 import React from 'react';
-import { Tabs } from 'expo-router';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { NativeTabs } from 'expo-router/native-tabs';
 
 export default function TabLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: '#171717',
-        tabBarInactiveTintColor: '#AAAAAA',
-        tabBarStyle: {
-          backgroundColor: '#FAFAF9',
-          height: 72,
-          paddingTop: 8,
-          paddingBottom: 10,
-          borderTopWidth: 1,
-          borderTopColor: '#E4E3E0',
-          elevation: 0,
-        },
-        tabBarLabelStyle: {
-          fontSize: 9,
-          textTransform: 'uppercase',
-          letterSpacing: 1.5,
-          marginTop: 3,
-        },
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="home-outline" size={22} color={color as string} />
-          ),
-        }}
-      />
+    <NativeTabs backgroundColor="#FAFAF9" tintColor="#171717">
+      <NativeTabs.Trigger name="index">
+        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="house" md="home" />
+      </NativeTabs.Trigger>
 
-      <Tabs.Screen
-        name="clothes"
-        options={{
-          title: 'My Wardrobe',
-          tabBarIcon: ({ color }) => (
-            <MaterialCommunityIcons name="hanger" size={24} color={color as string} />
-          ),
-        }}
-      />
+      <NativeTabs.Trigger name="clothes">
+        <NativeTabs.Trigger.Label>My Wardrobe</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="tshirt" md="checkroom" />
+      </NativeTabs.Trigger>
 
-      <Tabs.Screen
-        name="favorites"
-        options={{
-          title: 'Favorites',
-          tabBarIcon: ({ color }) => (
-            <Ionicons name="heart-outline" size={22} color={color as string} />
-          ),
-        }}
-      />
-    </Tabs>
+      <NativeTabs.Trigger name="favorites">
+        <NativeTabs.Trigger.Label>Favorites</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="heart" md="favorite" />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }

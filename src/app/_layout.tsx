@@ -14,8 +14,7 @@ export default function RootLayout() {
           }}
         >
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="add" />
-          <Stack.Screen name="clothing/[id]" />
+<Stack.Screen name="add" options={{ presentation: 'modal' }} />          <Stack.Screen name="clothing/[id]" />
         </Stack>
       </FavoritesProvider>
     </ClothesProvider>

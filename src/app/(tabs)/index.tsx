@@ -9,7 +9,7 @@ import {
   ScrollView,
   Platform,
 } from 'react-native';
-import { Link, useRouter } from 'expo-router';
+import { Link, router } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 
 import { serifFont } from '../../constants/theme';
@@ -27,7 +27,6 @@ Notifications.setNotificationHandler({
 });
 
 const HomeScreen = () => {
-  const router = useRouter();
 
   const {
     clothes,

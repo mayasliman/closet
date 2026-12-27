@@ -8,7 +8,7 @@ import {
   Pressable,
   TextInput,
 } from 'react-native';
-import { Link, useRouter } from 'expo-router';
+import { Link, router } from 'expo-router';
 
 import ClothingCard from '../../components/ClothingCard';
 import { ClothesContext } from '../../context/ClothesContext';
@@ -28,7 +28,6 @@ const ClothesScreen = () => {
     toggleFavorite,
   } = useContext(FavoritesContext);
 
-  const router = useRouter();
 
   const [search, setSearch] = useState('');
 

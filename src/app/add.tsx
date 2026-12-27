@@ -14,7 +14,7 @@ import {
   Platform,
 } from 'react-native';
 
-import { useRouter } from 'expo-router';
+import { router } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 
 import { ClothesContext } from '../context/ClothesContext';
@@ -30,7 +30,6 @@ const CATEGORIES = [
 ];
 
 const AddScreen = () => {
-  const router = useRouter();
 
   const { addNewClothing } = useContext(ClothesContext);
 

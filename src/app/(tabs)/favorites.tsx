@@ -6,7 +6,7 @@ import {
   StyleSheet,
   FlatList,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { router } from 'expo-router';
 
 import ClothingCard from '../../components/ClothingCard';
 import { ClothesContext } from '../../context/ClothesContext';
@@ -14,7 +14,6 @@ import { FavoritesContext } from '../../context/FavoritesContext';
 import { serifFont } from '../../constants/theme';
 
 const FavoritesScreen = () => {
-  const router = useRouter();
 
   const {
     clothes,
@@ -113,10 +112,11 @@ const styles = StyleSheet.create({
     color: '#171717',
     marginBottom: 8,
   },
-  subtitle: {
-    fontSize: 13,
+    subtitle: {
+    fontSize: 10,
     color: '#777777',
-    letterSpacing: 0.4,
+    textTransform: 'uppercase',
+    letterSpacing: 1.5,
   },
   listContent: {
     paddingHorizontal: 15,

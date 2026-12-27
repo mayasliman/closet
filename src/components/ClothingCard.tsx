@@ -78,15 +78,15 @@ card: {
   shadowRadius: 12,
   elevation: 2,
 },
-  image: {
+    image: {
     width: '100%',
-    height: 170,
+    aspectRatio: 1,
     borderRadius: 2,
-    resizeMode: 'contain',
+    resizeMode: 'cover',
     backgroundColor: '#EEEEEC',
   },
   placeholder: {
-    height: 170,
+    aspectRatio: 1,
     borderRadius: 2,
     backgroundColor: '#EEEEEC',
     justifyContent: 'center',
