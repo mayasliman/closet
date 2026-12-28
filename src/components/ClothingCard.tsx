@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 
 import { Clothing } from '../types';
+import { colors } from '../constants/theme';
 
 interface ClothingCardProps {
   item: Clothing;
@@ -38,7 +39,6 @@ const ClothingCard = ({
       <Pressable
         style={styles.heartButton}
         onPress={onToggleFavorite}
-        hitSlop={8}
       >
         <Text style={styles.heartText}>
           {isFavorite ? '♥' : '♡'}
@@ -66,13 +66,13 @@ const styles = StyleSheet.create({
 card: {
   flex: 1,
   maxWidth: '50%',
-  backgroundColor: '#FFFFFF',
+  backgroundColor: colors.white,
   margin: 7,
   borderRadius: 4,
   padding: 8,
   borderWidth: StyleSheet.hairlineWidth,
-  borderColor: '#E4E3E0',
-  shadowColor: '#171717',
+  borderColor: colors.border,
+  shadowColor: colors.text,
   shadowOffset: { width: 0, height: 6 },
   shadowOpacity: 0.06,
   shadowRadius: 12,
@@ -83,17 +83,17 @@ card: {
     aspectRatio: 1,
     borderRadius: 2,
     resizeMode: 'cover',
-    backgroundColor: '#EEEEEC',
+    backgroundColor: colors.imageBackground,
   },
   placeholder: {
     aspectRatio: 1,
     borderRadius: 2,
-    backgroundColor: '#EEEEEC',
+    backgroundColor: colors.imageBackground,
     justifyContent: 'center',
     alignItems: 'center',
   },
   placeholderText: {
-    color: '#777777',
+    color: colors.muted,
     fontSize: 11,
     textTransform: 'uppercase',
     letterSpacing: 2,
@@ -102,16 +102,16 @@ card: {
     position: 'absolute',
     top: 14,
     right: 14,
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.9)',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.overlay,
     justifyContent: 'center',
     alignItems: 'center',
   },
   heartText: {
     fontSize: 18,
-    color: '#171717',
+    color: colors.text,
   },
   info: {
     paddingHorizontal: 4,
@@ -121,19 +121,19 @@ card: {
   name: {
     fontSize: 13,
     fontWeight: '500',
-    color: '#171717',
+    color: colors.text,
     letterSpacing: 0.3,
   },
   category: {
     fontSize: 10,
-    color: '#777777',
+    color: colors.muted,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
     marginTop: 5,
   },
   color: {
     fontSize: 10,
-    color: '#999999',
+    color: colors.subtle,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
     marginTop: 2,

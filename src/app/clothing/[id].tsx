@@ -12,7 +12,7 @@ import {
   View,
 } from 'react-native';
 
-import { serifFont } from '../../constants/theme';
+import { colors, serifFont } from '../../constants/theme';
 import { ClothesContext } from '../../context/ClothesContext';
 import { FavoritesContext } from '../../context/FavoritesContext';
 
@@ -194,7 +194,7 @@ const ClothingDetailScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FAFAF9',
+    backgroundColor: colors.background,
   },
   backButton: {
     paddingHorizontal: 28,
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   },
   backText: {
     fontSize: 11,
-    color: '#777777',
+    color: colors.muted,
     textTransform: 'uppercase',
     letterSpacing: 2,
   },
@@ -211,16 +211,16 @@ const styles = StyleSheet.create({
     width: '100%',
     height: 380,
     resizeMode: 'contain',
-    backgroundColor: '#EEEEEC',
+    backgroundColor: colors.imageBackground,
   },
   placeholder: {
     height: 380,
-    backgroundColor: '#EEEEEC',
+    backgroundColor: colors.imageBackground,
     justifyContent: 'center',
     alignItems: 'center',
   },
   placeholderText: {
-    color: '#777777',
+    color: colors.muted,
     fontSize: 11,
     textTransform: 'uppercase',
     letterSpacing: 2,
@@ -234,27 +234,27 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontFamily: serifFont,
     fontWeight: '400',
-    color: '#171717',
+    color: colors.text,
     marginBottom: 20,
   },
   info: {
     fontSize: 11,
-    color: '#777777',
+    color: colors.muted,
     textTransform: 'uppercase',
     letterSpacing: 2,
     paddingVertical: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: '#E4E3E0',
+    borderTopColor: colors.border,
   },
   favoriteButton: {
-    backgroundColor: '#171717',
+    backgroundColor: colors.text,
     paddingVertical: 18,
     borderRadius: 2,
     alignItems: 'center',
     marginTop: 32,
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.white,
     fontSize: 12,
     fontWeight: '600',
     textTransform: 'uppercase',
@@ -262,14 +262,14 @@ const styles = StyleSheet.create({
   },
   shareButton: {
     borderWidth: 1,
-    borderColor: '#171717',
+    borderColor: colors.text,
     paddingVertical: 17,
     borderRadius: 2,
     alignItems: 'center',
     marginTop: 12,
   },
   shareText: {
-    color: '#171717',
+    color: colors.text,
     fontSize: 12,
     fontWeight: '600',
     textTransform: 'uppercase',
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   deleteText: {
-    color: '#A94442',
+    color: colors.danger,
     fontSize: 10,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#FAFAF9',
+    backgroundColor: colors.background,
   },
 });
 

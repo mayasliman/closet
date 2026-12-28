@@ -1,19 +1,19 @@
 
-import { Link, router } from 'expo-router';
-import { useContext, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import {
+  View,
+  Text,
+  StyleSheet,
   FlatList,
   Pressable,
-  StyleSheet,
-  Text,
   TextInput,
-  View,
 } from 'react-native';
+import { Link, router } from 'expo-router';
 
 import ClothingCard from '../../components/ClothingCard';
-import { serifFont } from '../../constants/theme';
 import { ClothesContext } from '../../context/ClothesContext';
 import { FavoritesContext } from '../../context/FavoritesContext';
+import { colors, serifFont } from '../../constants/theme';
 
 const ClothesScreen = () => {
   const {
@@ -62,7 +62,7 @@ const ClothesScreen = () => {
       <TextInput
         style={styles.search}
         placeholder="Search your wardrobe"
-        placeholderTextColor="#AAAAAA"
+        placeholderTextColor={colors.placeholder}
         value={search}
         onChangeText={setSearch}
       />
@@ -107,7 +107,7 @@ const ClothesScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FAFAF9',
+    backgroundColor: colors.background,
     paddingHorizontal: 15,
     paddingTop: 70,
   },
@@ -119,42 +119,42 @@ const styles = StyleSheet.create({
     paddingBottom: 18,
     marginBottom: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E4E3E0',
+    borderBottomColor: colors.border,
   },
   title: {
     fontSize: 28,
     fontFamily: serifFont,
     fontWeight: '400',
-    color: '#171717',
+    color: colors.text,
   },
   subtitle: {
     fontSize: 10,
-    color: '#777777',
+    color: colors.muted,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
     marginTop: 6,
   },
   addButton: {
     borderWidth: 1,
-    borderColor: '#171717',
+    borderColor: colors.text,
     paddingHorizontal: 13,
     paddingVertical: 10,
     borderRadius: 2,
   },
   addButtonText: {
-    color: '#171717',
+    color: colors.text,
     fontSize: 10,
     fontWeight: '600',
     letterSpacing: 1.5,
   },
   search: {
     borderBottomWidth: 1,
-    borderBottomColor: '#E4E3E0',
+    borderBottomColor: colors.border,
     paddingVertical: 12,
     paddingHorizontal: 7,
     marginBottom: 14,
     fontSize: 14,
-    color: '#171717',
+    color: colors.text,
   },
   list: {
     paddingBottom: 30,
@@ -162,13 +162,13 @@ const styles = StyleSheet.create({
   empty: {
     textAlign: 'center',
     marginTop: 60,
-    color: '#777777',
+    color: colors.muted,
     fontSize: 12,
     letterSpacing: 0.5,
     lineHeight: 20,
   },
   error: {
-    color: '#A94442',
+    color: colors.danger,
     fontSize: 12,
     marginHorizontal: 7,
     marginBottom: 10,

@@ -11,7 +11,7 @@ import { router } from 'expo-router';
 import ClothingCard from '../../components/ClothingCard';
 import { ClothesContext } from '../../context/ClothesContext';
 import { FavoritesContext } from '../../context/FavoritesContext';
-import { serifFont } from '../../constants/theme';
+import { colors, serifFont } from '../../constants/theme';
 
 const FavoritesScreen = () => {
 
@@ -98,7 +98,7 @@ const FavoritesScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FAFAF9',
+    backgroundColor: colors.background,
   },
   header: {
     paddingHorizontal: 22,
@@ -109,12 +109,12 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontFamily: serifFont,
     fontWeight: '400',
-    color: '#171717',
+    color: colors.text,
     marginBottom: 8,
   },
     subtitle: {
     fontSize: 10,
-    color: '#777777',
+    color: colors.muted,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
   },
@@ -127,13 +127,13 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   emptyText: {
-    color: '#777777',
+    color: colors.muted,
     fontSize: 13,
     textAlign: 'center',
     paddingVertical: 40,
   },
   errorText: {
-    color: '#B42318',
+    color: colors.danger,
     fontSize: 13,
     textAlign: 'center',
     paddingVertical: 40,

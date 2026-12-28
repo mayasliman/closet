@@ -1,8 +1,10 @@
+import React from 'react';
 import { NativeTabs } from 'expo-router/native-tabs';
+import { colors } from '../../constants/theme';
 
 export default function TabLayout() {
   return (
-    <NativeTabs backgroundColor="#FAFAF9" tintColor="#171717">
+    <NativeTabs backgroundColor={colors.background} tintColor={colors.text}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="house" md="home" />

@@ -1,21 +1,21 @@
 
-import * as Notifications from 'expo-notifications';
-import { Link, router } from 'expo-router';
-import { useContext, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import {
-  Alert,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
   View,
+  Text,
+  StyleSheet,
+  Pressable,
+  Alert,
+  ScrollView,
+  Platform,
 } from 'react-native';
+import { Link, router } from 'expo-router';
+import * as Notifications from 'expo-notifications';
 
-import ClothingCard from '../../components/ClothingCard';
-import { serifFont } from '../../constants/theme';
+import { colors, serifFont } from '../../constants/theme';
 import { ClothesContext } from '../../context/ClothesContext';
 import { FavoritesContext } from '../../context/FavoritesContext';
+import ClothingCard from '../../components/ClothingCard';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -236,7 +236,7 @@ const HomeScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FAFAF9',
+    backgroundColor: colors.background,
   },
   content: {
     paddingHorizontal: 28,
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     fontSize: 38,
     fontFamily: serifFont,
     fontWeight: '400',
-    color: '#171717',
+    color: colors.text,
     textAlign: 'center',
     textTransform: 'uppercase',
     letterSpacing: 10,
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
   divider: {
     width: 40,
     height: 1,
-    backgroundColor: '#171717',
+    backgroundColor: colors.text,
     alignSelf: 'center',
     marginBottom: 40,
   },
@@ -265,12 +265,12 @@ const styles = StyleSheet.create({
     fontFamily: serifFont,
     fontWeight: '400',
     lineHeight: 36,
-    color: '#171717',
+    color: colors.text,
     marginBottom: 8,
   },
   description: {
     fontSize: 13,
-    color: '#777777',
+    color: colors.muted,
     letterSpacing: 0.4,
     marginBottom: 40,
   },
@@ -281,18 +281,18 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
     marginBottom: 18,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E4E3E0',
+    borderBottomColor: colors.border,
   },
   sectionTitle: {
     fontSize: 11,
     fontWeight: '600',
-    color: '#171717',
+    color: colors.text,
     textTransform: 'uppercase',
     letterSpacing: 2.5,
   },
   seeAll: {
     fontSize: 11,
-    color: '#777777',
+    color: colors.muted,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
   },
@@ -301,14 +301,14 @@ const styles = StyleSheet.create({
     marginBottom: 36,
   },
   emptyMessage: {
-    color: '#777777',
+    color: colors.muted,
     fontSize: 13,
     textAlign: 'center',
     paddingVertical: 30,
     marginBottom: 36,
   },
   errorMessage: {
-    color: '#B42318',
+    color: colors.danger,
     fontSize: 13,
     textAlign: 'center',
     paddingVertical: 30,
@@ -320,7 +320,7 @@ const styles = StyleSheet.create({
     marginBottom: 36,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderColor: '#E4E3E0',
+    borderColor: colors.border,
   },
   summaryItem: {
     flex: 1,
@@ -330,23 +330,23 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontFamily: serifFont,
     fontWeight: '400',
-    color: '#171717',
+    color: colors.text,
   },
   summaryText: {
     fontSize: 10,
-    color: '#777777',
+    color: colors.muted,
     textTransform: 'uppercase',
     letterSpacing: 2,
     marginTop: 6,
   },
   button: {
-    backgroundColor: '#171717',
+    backgroundColor: colors.text,
     paddingVertical: 18,
     borderRadius: 2,
     alignItems: 'center',
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.white,
     fontSize: 12,
     fontWeight: '600',
     textTransform: 'uppercase',
@@ -358,10 +358,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 12,
     borderWidth: 1,
-    borderColor: '#171717',
+    borderColor: colors.text,
   },
   addButtonText: {
-    color: '#171717',
+    color: colors.text,
     fontSize: 12,
     fontWeight: '600',
     textTransform: 'uppercase',
@@ -372,7 +372,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   notificationText: {
-    color: '#777777',
+    color: colors.muted,
     fontSize: 10,
     textTransform: 'uppercase',
     letterSpacing: 1.5,

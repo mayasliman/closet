@@ -17,7 +17,7 @@ import {
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 
-import { serifFont } from '../constants/theme';
+import { colors, serifFont } from '../constants/theme';
 import { ClothesContext } from '../context/ClothesContext';
 
 const CATEGORIES = [
@@ -156,7 +156,7 @@ const AddScreen = () => {
         <TextInput
           style={styles.input}
           placeholder="e.g. White shirt"
-          placeholderTextColor="#AAAAAA"
+          placeholderTextColor={colors.placeholder}
           value={name}
           onChangeText={setName}
         />
@@ -188,7 +188,7 @@ const AddScreen = () => {
         <TextInput
           style={styles.input}
           placeholder="e.g. White"
-          placeholderTextColor="#AAAAAA"
+          placeholderTextColor={colors.placeholder}
           value={color}
           onChangeText={setColor}
         />
@@ -199,7 +199,7 @@ const AddScreen = () => {
           disabled={saving}
         >
           {saving ? (
-            <ActivityIndicator color="#FFFFFF" />
+            <ActivityIndicator color={colors.white} />
           ) : (
             <Text style={styles.saveText}>Save Item</Text>
           )}
@@ -211,7 +211,7 @@ const AddScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FAFAF9',
+    backgroundColor: colors.background,
   },
   content: {
     paddingHorizontal: 28,
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
   },
   backText: {
     fontSize: 11,
-    color: '#777777',
+    color: colors.muted,
     textTransform: 'uppercase',
     letterSpacing: 2,
   },
@@ -231,15 +231,15 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontFamily: serifFont,
     fontWeight: '400',
-    color: '#171717',
+    color: colors.text,
   },
     keyboardContainer: {
     flex: 1,
-    backgroundColor: '#FAFAF9',
+    backgroundColor: colors.background,
   },
   subtitle: {
     fontSize: 10,
-    color: '#777777',
+    color: colors.muted,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
     marginTop: 8,
@@ -247,10 +247,10 @@ const styles = StyleSheet.create({
   },
   imageButton: {
     height: 230,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.white,
     borderRadius: 4,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: '#E4E3E0',
+    borderColor: colors.border,
     overflow: 'hidden',
     marginBottom: 34,
   },
@@ -261,10 +261,10 @@ const styles = StyleSheet.create({
   },
   imageIcon: {
     fontSize: 30,
-    color: '#777777',
+    color: colors.muted,
   },
   imageText: {
-    color: '#777777',
+    color: colors.muted,
     fontSize: 10,
     textTransform: 'uppercase',
     letterSpacing: 2,
@@ -278,17 +278,17 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#171717',
+    color: colors.text,
     textTransform: 'uppercase',
     letterSpacing: 2,
     marginBottom: 4,
   },
   input: {
     borderBottomWidth: 1,
-    borderBottomColor: '#E4E3E0',
+    borderBottomColor: colors.border,
     paddingVertical: 12,
     fontSize: 15,
-    color: '#171717',
+    color: colors.text,
     marginBottom: 26,
   },
   chipRow: {
@@ -300,34 +300,34 @@ const styles = StyleSheet.create({
   },
   chip: {
     borderWidth: 1,
-    borderColor: '#E4E3E0',
+    borderColor: colors.border,
     borderRadius: 2,
     paddingVertical: 9,
     paddingHorizontal: 14,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.white,
   },
   chipSelected: {
-    backgroundColor: '#171717',
-    borderColor: '#171717',
+    backgroundColor: colors.text,
+    borderColor: colors.text,
   },
   chipText: {
     fontSize: 11,
-    color: '#171717',
+    color: colors.text,
     textTransform: 'uppercase',
     letterSpacing: 1.5,
   },
   chipTextSelected: {
-    color: '#FFFFFF',
+    color: colors.white,
   },
   saveButton: {
-    backgroundColor: '#171717',
+    backgroundColor: colors.text,
     paddingVertical: 18,
     borderRadius: 2,
     alignItems: 'center',
     marginTop: 10,
   },
   saveText: {
-    color: '#FFFFFF',
+    color: colors.white,
     fontSize: 12,
     fontWeight: '600',
     textTransform: 'uppercase',
