@@ -1,19 +1,19 @@
 
-import React, { useContext, useState } from 'react';
+import { Link, router } from 'expo-router';
+import { useContext, useState } from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
   FlatList,
   Pressable,
+  StyleSheet,
+  Text,
   TextInput,
+  View,
 } from 'react-native';
-import { Link, router } from 'expo-router';
 
 import ClothingCard from '../../components/ClothingCard';
+import { colors, serifFont } from '../../constants/theme';
 import { ClothesContext } from '../../context/ClothesContext';
 import { FavoritesContext } from '../../context/FavoritesContext';
-import { colors, serifFont } from '../../constants/theme';
 
 const ClothesScreen = () => {
   const {

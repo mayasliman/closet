@@ -1,21 +1,21 @@
 
-import React, { useContext, useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  Pressable,
-  Alert,
-  ScrollView,
-  Platform,
-} from 'react-native';
-import { Link, router } from 'expo-router';
 import * as Notifications from 'expo-notifications';
+import { Link, router } from 'expo-router';
+import { useContext, useState } from 'react';
+import {
+  Alert,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
+import ClothingCard from '../../components/ClothingCard';
 import { colors, serifFont } from '../../constants/theme';
 import { ClothesContext } from '../../context/ClothesContext';
 import { FavoritesContext } from '../../context/FavoritesContext';
-import ClothingCard from '../../components/ClothingCard';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({

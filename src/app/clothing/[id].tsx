@@ -5,6 +5,7 @@ import { useContext } from 'react';
 import {
   Alert,
   Image,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -52,6 +53,10 @@ const ClothingDetailScreen = () => {
   const favorite = isFavorite(clothing.id);
 
   const shareClothing = async () => {
+    if (Platform.OS === 'web') {
+      return;
+    }
+
     if (!clothing.image_url) {
       Alert.alert(
         'No photo',

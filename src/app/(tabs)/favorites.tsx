@@ -1,17 +1,17 @@
 
-import React, { useContext } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-} from 'react-native';
 import { router } from 'expo-router';
+import { useContext } from 'react';
+import {
+  FlatList,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import ClothingCard from '../../components/ClothingCard';
+import { colors, serifFont } from '../../constants/theme';
 import { ClothesContext } from '../../context/ClothesContext';
 import { FavoritesContext } from '../../context/FavoritesContext';
-import { colors, serifFont } from '../../constants/theme';
 
 const FavoritesScreen = () => {
 

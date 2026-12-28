@@ -1,14 +1,13 @@
-import React from 'react';
 import {
-  View,
-  Text,
   Image,
-  StyleSheet,
   Pressable,
+  StyleSheet,
+  Text,
+  View,
 } from 'react-native';
 
-import { Clothing } from '../types';
 import { colors } from '../constants/theme';
+import { Clothing } from '../types';
 
 interface ClothingCardProps {
   item: Clothing;

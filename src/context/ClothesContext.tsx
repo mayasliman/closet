@@ -1,5 +1,4 @@
-
-import React, { createContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, ReactNode, useEffect, useState } from 'react';
 
 import { supabase } from '../lib/supabase';
 import { Clothing } from '../types';
@@ -133,6 +132,19 @@ export const ClothesProvider = ({ children }: ClothesProviderProps) => {
 
       if (error) {
         return error.message;
+      }
+
+      const imageUrl = clothes.find((item) => item.id === id)?.image_url;
+      const fileName = imageUrl?.split('/').pop();
+
+      if (fileName) {
+        const { error: storageError } = await supabase.storage
+          .from('clothes')
+          .remove([fileName]);
+
+        if (storageError) {
+          console.error(storageError);
+        }
       }
 
       setClothes((current) =>
